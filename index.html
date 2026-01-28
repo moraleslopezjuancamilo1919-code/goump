@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Goump | Ingeniería y Soluciones Tecnológicas</title>
+
+    <link rel="icon" type="image/png" href="assets/logo-goump.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body class="bg-[#071022] text-[#e6eef8] antialiased">
+
+    <div id="preloader" class="fixed inset-0 z-[200] bg-[#071022] flex flex-col items-center justify-center transition-opacity duration-1000">
+        <div class="relative mb-8">
+            <img src="assets/logo-goump.png" alt="Logo" class="h-20 w-20 animate-pulse">
+            <div class="absolute -inset-4 border-2 border-[#00f5a0]/20 rounded-full animate-ping"></div>
+        </div>
+        <div class="w-48 h-1 bg-white/5 rounded-full overflow-hidden">
+            <div id="preloader-bar" class="w-0 h-full bg-[#00f5a0] transition-all duration-300"></div>
+        </div>
+        <p class="mt-4 font-mono text-[9px] tracking-[0.3em] text-[#00f5a0]">CARGANDO SISTEMAS </p>
+    </div>
+
+    <div class="status-bar py-1.5 bg-black/90 border-b border-white/5 text-[9px] font-mono text-center tracking-[0.2em] z-[100] sticky top-0 backdrop-blur-md flex justify-center items-center gap-6">
+        <div>
+            <span class="inline-block w-2 h-2 bg-[#00f5a0] rounded-full animate-pulse mr-2 shadow-[0_0_8px_#00f5a0]"></span>
+            SISTEMA: ACTIVO | LATENCIA: <span id="latency-val">24</span>ms | Goump OS
+        </div>
+        <button id="blueprint-toggle" class="hidden md:block border border-white/20 px-2 py-0.5 rounded text-[8px] hover:bg-white/10 transition uppercase">Modo Ingeniería: OFF</button>
+    </div>
+
+    <nav class="fixed top-8 left-0 right-0 z-50 px-4 transition-all duration-500">
+        <div class="max-w-7xl mx-auto flex items-center justify-between py-4 px-6 rounded-2xl border border-white/5 bg-white/5 backdrop-blur-xl">
+            <a href="#inicio" class="flex items-center gap-3">
+                <div class="h-10 w-10 bg-white/5 rounded-lg border border-white/10 p-1">
+                    <img src="assets/logo-goump.png" alt="Goump" class="w-full h-full object-contain">
+                </div>
+                <span class="font-black tracking-tighter text-2xl">GOUMP</span>
+            </a>
+            
+            <div class="hidden md:flex items-center gap-8 text-[10px] font-bold uppercase tracking-widest">
+                <a href="#nosotros" class="hover:text-[#00f5a0] transition">Nosotros</a>
+                <a href="#servicios" class="hover:text-[#00f5a0] transition">Servicios</a>
+                <a href="#proyectos" class="hover:text-[#00f5a0] transition">Proyectos</a>
+                <a href="#contacto" class="bg-[#00f5a0] text-black px-5 py-2.5 rounded-xl hover:scale-105 transition-transform">Consultoría</a>
+            </div>
+            
+            <button id="btnMenu" class="md:hidden p-2 text-white">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7" />
+                </svg>
+            </button>
+        </div>
+        
+        <div id="panelMenu" class="hidden md:hidden mt-4 bg-[#0f1724] border border-white/10 rounded-2xl p-6 absolute w-[calc(100%-2rem)] left-4 shadow-2xl">
+            <div class="flex flex-col gap-6 text-sm font-bold uppercase tracking-widest text-center">
+                <a href="#nosotros">Nosotros</a>
+                <a href="#servicios">Servicios</a>
+                <a href="#proyectos">Proyectos</a>
+                <a href="#contacto" class="text-[#00f5a0]">Contacto</a>
+            </div>
+        </div>
+    </nav>
+
+<section class="relative min-h-screen flex items-center justify-center overflow-hidden pt-20">
+<video id="vid-hero" class="absolute inset-0 w-full h-full object-cover opacity-40" muted loop playsinline>
+    <source src="assets/hero-ia.mp4" type="video/mp4">
+</video>
+
+    <div class="container mx-auto px-6 relative z-10 text-center">
+        <div class="reveal">
+            <h1 class="text-6xl md:text-8xl font-black uppercase mb-6 tracking-tighter italic">
+                Ingeniería <span class="text-[#00f5a0] text-glow">Superior</span>
+            </h1>
+            <p class="max-w-2xl mx-auto text-lg text-gray-400 mb-10 font-light tracking-wide">
+                Hardware de alto rendimiento y soluciones de IA avanzada diseñadas para la nueva era industrial.
+            </p>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6">
+                <a href="#contacto" class="px-10 py-4 bg-[#00f5a0] text-black font-black uppercase tracking-widest rounded-full hover:scale-105 transition-transform shadow-[0_0_20px_rgba(0,245,160,0.3)]">
+                    Cotizar Proyecto
+                </a>
+                
+                <button onclick="activarVozHero()" class="group flex items-center gap-3 px-8 py-4 bg-white/5 border border-white/10 text-white font-bold uppercase tracking-widest rounded-full hover:bg-white/10 transition-all">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#00f5a0] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-[#00f5a0]"></span>
+                    </span>
+                    <span id="txt-audio">Escuchar Presentación</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="nosotros" class="py-32 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 items-center">
+            <div class="reveal">
+                <h2 class="text-4xl md:text-5xl font-black mb-8 leading-tight italic">Goump: <br><span class="text-[#38bdf8]">ADN Tecnológico.</span></h2>
+                <p class="text-gray-400 text-lg mb-8 leading-relaxed">
+                    Somos un laboratorio de soluciones integrales. No solo reparamos equipos, creamos ecosistemas digitales inteligentes que impulsan tu productividad al máximo nivel.
+                </p>
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                        <div class="text-3xl font-black text-[#00f5a0] mb-1">PRO</div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Mantenimiento</div>
+                    </div>
+                    <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                        <div class="text-3xl font-black text-[#38bdf8] mb-1">IA</div>
+                        <div class="text-[10px] uppercase tracking-widest text-gray-500 font-bold">Desarrollo</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative h-[500px] rounded-[3rem] overflow-hidden border border-white/10 shadow-2xl reveal">
+                <video id="vid-nosotros" class="w-full h-full object-cover" autoplay muted loop playsinline>
+                    <source src="assets/nosotros-ia.mp4" type="video/mp4">
+                </video>
+                <div class="absolute inset-0 bg-gradient-to-t from-[#071022] via-transparent to-transparent"></div>
+                
+                <button onclick="activarVozNosotros()" class="absolute bottom-10 right-10 z-30 group flex items-center gap-3 px-6 py-3 bg-black/60 border border-white/10 text-white text-xs font-bold uppercase tracking-widest rounded-full hover:bg-[#38bdf8] hover:text-black transition-all">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#38bdf8] opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-[#38bdf8]"></span>
+                    </span>
+                    <span id="txt-nosotros">Oír Historia</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section id="calculadora" class="py-32 bg-black/40 px-6">
+        <div class="max-w-4xl mx-auto bg-white/5 p-12 rounded-[3rem] border border-[#00f5a0]/20 reveal">
+            <h2 class="text-3xl font-black mb-10 text-center uppercase tracking-tighter italic">Calculadora de <span class="text-[#00f5a0]">Inversión</span></h2>
+            <div class="grid md:grid-cols-2 gap-10 items-center">
+                <div class="space-y-4">
+                    <label class="flex items-center gap-4 p-5 bg-black/40 rounded-2xl cursor-pointer hover:border-[#00f5a0]/40 border border-transparent transition">
+                        <input type="checkbox" class="service-check w-5 h-5 accent-[#00f5a0]" value="120000">
+                        <span class="text-sm font-bold">Mantenimiento Preventivo Pro</span>
+                    </label>
+                    <label class="flex items-center gap-4 p-5 bg-black/40 rounded-2xl cursor-pointer hover:border-[#38bdf8]/40 border border-transparent transition">
+                        <input type="checkbox" class="service-check w-5 h-5 accent-[#38bdf8]" value="800000">
+                        <span class="text-sm font-bold">Desarrollo de Software Web y App</span>
+                    </label>
+                    <label class="flex items-center gap-4 p-5 bg-black/40 rounded-2xl cursor-pointer hover:border-purple-500/40 border border-transparent transition">
+                        <input type="checkbox" class="service-check w-5 h-5 accent-purple-500" value="300000">
+                        <span class="text-sm font-bold">Implementación de Agente IA y ChatBots</span>
+                    </label>
+                </div>
+                <div class="text-center p-10 border-l border-white/5">
+                    <p class="text-[10px] text-gray-500 uppercase tracking-[0.3em] mb-4">Total Estimado (COP)</p>
+                    <div class="text-5xl font-black text-white">$<span id="total-val">0</span></div>
+                    <p class="mt-8 text-[9px] text-gray-500 italic">* Valores sujetos a diagnóstico técnico final.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicios" class="py-32 bg-black/30 px-6 border-y border-white/5">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-20">
+                <h2 class="text-4xl font-black mb-4 uppercase italic">Capacidades <span class="text-[#00f5a0]">Principales</span></h2>
+                <div class="h-1 w-20 bg-[#00f5a0] mx-auto rounded-full"></div>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="p-10 rounded-[2.5rem] bg-white/5 border border-white/5 reveal">
+                    <div class="w-14 h-14 bg-[#00f5a0]/10 border border-[#00f5a0]/30 rounded-2xl flex items-center justify-center mb-8">
+                        <svg class="w-7 h-7 text-[#00f5a0]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-black mb-6 uppercase">Infraestructura</h3>
+                    <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                        <li>• Mantenimiento preventivo/correctivo</li>
+                        <li>• Venta de equipos y periféricos</li>
+                        <li>• Expansión de almacenamiento y RAM</li>
+                        <li>• Optimización de alto rendimiento</li>
+                    </ul>
+                </div>
+
+                <div class="p-10 rounded-[2.5rem] bg-white/5 border border-white/5 reveal" style="transition-delay: 100ms;">
+                    <div class="w-14 h-14 bg-[#38bdf8]/10 border border-[#38bdf8]/30 rounded-2xl flex items-center justify-center mb-8">
+                        <svg class="w-7 h-7 text-[#38bdf8]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-black mb-6 uppercase">Software</h3>
+                    <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                        <li>• Desarrollo Web y App a medida</li>
+                        <li>• Instalación de licencias originales</li>
+                        <li>• Depuración de errores de sistema</li>
+                        <li>• Consultoría tecnológica continua</li>
+                    </ul>
+                </div>
+
+                <div class="p-10 rounded-[2.5rem] bg-white/5 border border-white/5 reveal" style="transition-delay: 200ms;">
+                    <div class="w-14 h-14 bg-purple-500/10 border border-purple-500/30 rounded-2xl flex items-center justify-center mb-8">
+                        <svg class="w-7 h-7 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+                    </div>
+                    <h3 class="text-2xl font-black mb-6 uppercase">Inteligencia Artificial</h3>
+                    <ul class="space-y-4 text-sm text-gray-400 font-medium">
+                        <li>• Agentes de IA personalizados</li>
+                        <li>• Desarrollo de Chatbots dinámicos</li>
+                        <li>• Automatización de flujos de trabajo</li>
+                        <li>• Implementación de modelos locales</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+<section id="proyectos" class="py-32 px-6">
+    <div class="max-w-7xl mx-auto">
+        <h2 class="text-4xl font-black mb-16 text-center italic tracking-tight uppercase">Entorno de <span class="text-[#00f5a0]">Trabajo</span></h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            
+            <div class="group relative overflow-hidden rounded-[2.5rem] h-[400px] bg-gray-900 reveal border border-white/5">
+                <video id="vid-p1" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" muted loop playsinline>
+                    <source src="assets/proyecto-1.mp4" type="video/mp4">
+                </video>
+                <button onclick="toggleProyectoAudio('vid-p1', this)" class="absolute top-5 right-5 z-30 p-3 bg-black/60 rounded-full border border-white/10 hover:bg-[#00f5a0] hover:text-black transition-all">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                </button>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                <div class="absolute bottom-10 left-10 z-20 pointer-events-none">
+                    <span class="text-[#00f5a0] text-[10px] font-bold tracking-widest uppercase mb-2 block">Caso de Estudio: IA</span>
+                    <h4 class="text-2xl font-black uppercase">Agente Operativo v1</h4>
+                </div>
+            </div>
+
+            <div class="group relative overflow-hidden rounded-[2.5rem] h-[400px] bg-gray-900 reveal border border-white/5" style="transition-delay: 150ms;">
+                <video id="vid-p2" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" muted loop playsinline>
+                    <source src="assets/proyecto-2.mp4" type="video/mp4">
+                </video>
+                <button onclick="toggleProyectoAudio('vid-p2', this)" class="absolute top-5 right-5 z-30 p-3 bg-black/60 rounded-full border border-white/10 hover:bg-[#38bdf8] hover:text-black transition-all">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                </button>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                <div class="absolute bottom-10 left-10 z-20 pointer-events-none">
+                    <span class="text-[#38bdf8] text-[10px] font-bold tracking-widest uppercase mb-2 block">Modificación de Hardware</span>
+                    <h4 class="text-2xl font-black uppercase">Estación de Alto Rango</h4>
+                </div>
+            </div>
+
+            <div class="group relative overflow-hidden rounded-[2.5rem] h-[400px] bg-gray-900 reveal border border-white/5" style="transition-delay: 300ms;">
+                <video id="vid-p3" class="absolute inset-0 w-full h-full object-cover opacity-40 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" muted loop playsinline>
+                    <source src="assets/proyecto-3.mp4" type="video/mp4">
+                </video>
+                <button onclick="toggleProyectoAudio('vid-p3', this)" class="absolute top-5 right-5 z-30 p-3 bg-black/60 rounded-full border border-white/10 hover:bg-purple-400 hover:text-black transition-all">
+                    <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z"/></svg>
+                </button>
+                <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-80 pointer-events-none"></div>
+                <div class="absolute bottom-10 left-10 z-20 pointer-events-none">
+                    <span class="text-purple-400 text-[10px] font-bold tracking-widest uppercase mb-2 block">Desarrollo Web</span>
+                    <h4 class="text-2xl font-black uppercase">Portal Empresarial</h4>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+    <section class="py-20 border-t border-white/5 bg-black/20">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <p class="text-[10px] uppercase tracking-[0.5em] text-gray-600 mb-12 font-bold italic">Aliados y Clientes de Confianza</p>
+            <div class="flex flex-wrap justify-center gap-16 md:gap-24 opacity-30 hover:opacity-100 transition-opacity duration-700 grayscale hover:grayscale-0">
+                <span class="text-2xl font-black tracking-tighter">CLIENTE_UNO</span>
+                <span class="text-2xl font-black tracking-tighter">TECH_CORP</span>
+                <span class="text-2xl font-black tracking-tighter">GLOBAL_LOGIC</span>
+                <span class="text-2xl font-black tracking-tighter">NEXT_GEN</span>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto" class="py-32 px-6">
+        <div class="max-w-3xl mx-auto bg-white/5 p-12 rounded-[3rem] border border-white/10 reveal">
+            <h2 class="text-3xl font-black mb-10 text-center uppercase tracking-tighter italic">Establecer <span class="text-[#00f5a0]">Contacto</span></h2>
+            <form action="https://formspree.io/f/tusubf" method="POST" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-6">
+                    <input type="text" name="nombre" placeholder="Nombre completo" required class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-[#00f5a0] outline-none transition">
+                    <input type="email" name="email" placeholder="Correo corporativo" required class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-[#00f5a0] outline-none transition">
+                </div>
+                <textarea name="mensaje" rows="5" placeholder="Cuéntanos tu requerimiento técnico..." required class="w-full bg-white/5 border border-white/10 p-5 rounded-2xl focus:border-[#00f5a0] outline-none transition"></textarea>
+                <button type="submit" class="w-full bg-[#00f5a0] text-black font-black py-5 rounded-2xl hover:scale-[1.02] transition-transform">ENVIAR SOLICITUD</button>
+            </form>
+        </div>
+    </section>
+
+    <a href="https://wa.me/573028355917" class="wa-float" target="_blank" aria-label="Chatear por WhatsApp">
+        <svg viewBox="0 0 448 512" class="wa-svg"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.7 17.7 69.4 26.9 106.2 26.9h.1c122.3 0 224.1-99.7 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.1 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-5.5-2.8-23.2-8.5-44.2-27.1-16.4-14.6-27.4-32.7-30.6-38.2-3.2-5.6-.3-8.6 2.5-11.3 2.5-2.5 5.6-6.5 8.3-9.7 2.8-3.3 3.7-5.6 5.5-9.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 13.2 5.8 23.5 9.2 31.5 11.8 13.3 4.2 25.4 3.6 35 2.2 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+    </a>
+
+    <script src="assets/main.js"></script>
+    <footer class="bg-black pt-20 pb-10 border-t border-white/5">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-12 mb-16">
+                
+                <div class="col-span-1 md:col-span-1">
+                    <img src="assets/logo-goump.png" alt="Goump Logo" class="h-10 mb-6 brightness-110">
+                    <p class="text-gray-500 text-sm leading-relaxed mb-6 font-light">
+                        Ingeniería de vanguardia y soluciones tecnológicas integrales para la nueva era industrial.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center hover:bg-[#00f5a0] hover:text-black transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c.796 0 1.441.645 1.441 1.44s-.645 1.44-1.441 1.44c-.795 0-1.439-.645-1.439-1.44s.644-1.44 1.439-1.44z"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h5 class="text-white font-black uppercase text-xs tracking-widest mb-6">Navegación</h5>
+                    <ul class="space-y-4 text-sm text-gray-500">
+                        <li><a href="#hero" class="hover:text-[#00f5a0] transition">Inicio</a></li>
+                        <li><a href="#nosotros" class="hover:text-[#38bdf8] transition">Nosotros</a></li>
+                        <li><a href="#proyectos" class="hover:text-purple-400 transition">Proyectos</a></li>
+                        <li><a href="#contacto" class="hover:text-[#00f5a0] transition">Contacto</a></li>
+                    </ul>
+                </div>
+<div class="col-span-1 md:col-span-2">
+    <h5 class="text-white text-[10px] font-black uppercase tracking-[0.3em] mb-6">Nuestras Sedes</h5>
+    <div class="grid md:grid-cols-2 gap-6">
+        
+        <div class="space-y-4">
+            <div class="text-xs">
+                <p class="font-black text-[#00f5a0] uppercase mb-1">Sede Central Tunja</p>
+                <p class="text-gray-500 font-light italic">Boyacá, Colombia</p>
+            </div>
+            <div class="h-32 bg-white/5 rounded-2xl border border-white/5 overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d31745.24422323565!2d-73.385559!3d5.539401!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8e6a7dd2897fba5b%3A0xeb9de6de7696a68c!2sTunja%2C%20Boyac%C3%A1!5e0!3m2!1ses!2sco!4v1700000000000" 
+                    class="w-full h-full border-0" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+        <div class="space-y-4">
+            <div class="text-xs">
+                <p class="font-black text-[#38bdf8] uppercase mb-1">Sede Costa Barranquilla</p>
+                <p class="text-gray-500 font-light italic">Atlántico, Colombia</p>
+            </div>
+            <div class="h-32 bg-white/5 rounded-2xl border border-white/5 overflow-hidden grayscale hover:grayscale-0 transition-all duration-700">
+                <iframe 
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125345.23432!2d-74.8276!3d10.9685!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8ef42d44d0a8e61b%3A0x22894585c5467526!2sBarranquilla%2C%20Atl%C3%A1ntico!5e0!3m2!1ses!2sco!4v1700000000000" 
+                    class="w-full h-full border-0" 
+                    allowfullscreen="" 
+                    loading="lazy">
+                </iframe>
+            </div>
+        </div>
+
+    </div>
+</div>
+            </div>
+
+            <div class="pt-10 border-t border-white/5 flex flex-col md:row items-center justify-between gap-6 text-[10px] uppercase tracking-[0.3em] text-gray-600 font-bold">
+                <p>© 2024 GOUMP | OPERATING SYSTEM</p>
+                <p>Hecho con <span class="text-[#00f5a0]">Precisión</span> en Colombia</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

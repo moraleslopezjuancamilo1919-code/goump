@@ -1,0 +1,62 @@
+/* * GOUMP TECH STYLES v4.0 */
+
+:root {
+    --accent: #00f5a0;
+    --blue-tech: #38bdf8;
+    --dark-bg: #071022;
+    --glass: rgba(255, 255, 255, 0.03);
+    --border: rgba(255, 255, 255, 0.08);
+}
+
+/* --- MODO INGENIERÍA (BLUEPRINT) --- */
+body.blueprint {
+    background-color: #001a3d;
+    background-image: 
+        linear-gradient(rgba(255,255,255,.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.05) 1px, transparent 1px);
+    background-size: 40px 40px;
+}
+body.blueprint * { font-family: 'JetBrains Mono', monospace !important; border-color: rgba(255,255,255,0.2) !important; }
+
+/* --- Reset & Base --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; font-size: 16px; }
+body { background-color: var(--dark-bg); color: #e6eef8; font-family: 'Inter', sans-serif; overflow-x: hidden; }
+
+/* --- Animaciones --- */
+.reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1s cubic-bezier(0.19, 1, 0.22, 1);
+}
+.reveal.show { opacity: 1; transform: translateY(0); }
+
+/* --- Navbar Scrolled --- */
+nav.scrolled > div {
+    background: rgba(7, 16, 34, 0.95);
+    border-color: var(--accent);
+    padding: 0.7rem 1.5rem;
+}
+
+/* --- WhatsApp (Optimizado) --- */
+.wa-float {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 65px;
+    height: 65px;
+    background: #25d366;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 500;
+    box-shadow: 0 0 20px rgba(37, 211, 102, 0.4);
+    transition: 0.3s;
+}
+.wa-float:hover { transform: scale(1.1) rotate(10deg); }
+.wa-svg { width: 35px; height: 35px; fill: white; }
+
+/* --- Videos --- */
+video { filter: brightness(0.7); transition: filter 0.5s; }
+.group:hover video { filter: brightness(1); }
